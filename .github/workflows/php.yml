@@ -8,6 +8,17 @@ on:
   pull_request:
 
 jobs:
+  # Syntax check on the older PHP the site may run; PHPUnit 13 itself needs 8.4.
+  lint-83:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - run: find . -name '*.php' -not -path './vendor/*' -not -path './tests/*' -print0 | xargs -0 -n1 php -l
+
   php:
     runs-on: ubuntu-latest
     steps:
@@ -17,7 +28,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           coverage: none
 
       - name: Install dependencies
